@@ -1,0 +1,9 @@
+streamlit
+matplotlib
+numpy
+pandas
+scipy
+seaborn
+scikit-learn
+statsmodels
+openpyxl==3.1.5
