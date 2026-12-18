@@ -44,7 +44,7 @@ def read_data_file(name):
 
 
 def load_data():
-    raw = read_data_file('pjt2_eqp_paramters')
+    raw = read_data_file('pjt2_eqp_parameters')
     coord = read_data_file('pjt2_coordinate')
     thickness = read_data_file('pjt2_thickness')
 
