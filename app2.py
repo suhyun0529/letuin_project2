@@ -8,7 +8,7 @@ import pandas as pd
 import streamlit as st
 from streamlit.web import cli as stcli
 
-import project2 as pj
+import letuin_project2 as pj
 
 
 NAMES = {
