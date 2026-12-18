@@ -8,7 +8,7 @@ import pandas as pd
 from scipy import stats
 
 
-DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data')
+DATA = os.path.dirname(os.path.abspath(__file__))
 TARGET = 3300.0
 
 INPUTS = ['Si2H6', 'N2O', 'TN2', 'Pressure', 'Power', 'Temp']
@@ -75,6 +75,11 @@ def load_data():
 
     if log.isna().any().any():
         raise ValueError('분석에 사용하는 설비 로그에 빈값이 있습니다.')
+
+    if 'REFLECT POWER' in raw.columns:
+        log['Reflect_power'] = pd.to_numeric(
+            raw['REFLECT POWER'], errors='coerce'
+        ).replace([float('inf'), float('-inf')], float('nan'))
 
     log = log.sort_values('datetime').reset_index(drop=True)
     starts = log.groupby('WaferNo')['datetime'].transform('min')
