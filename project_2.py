@@ -44,9 +44,9 @@ def read_data_file(name):
 
 
 def load_data():
-    raw = read_data_file('pjt2_eqp_parameters')
-    coord = read_data_file('pjt2_coordinate')
-    thickness = read_data_file('pjt2_thickness')
+    raw = read_data_file('data/pjt2_eqp_parameters')
+    coord = read_data_file('data/pjt2_coordinate')
+    thickness = read_data_file('data/pjt2_thickness')
 
     raw = raw.loc[raw['chA_VIR_Step_Name'] == 'Depo'].copy()
     if raw.empty:
